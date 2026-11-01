@@ -38,7 +38,23 @@ const collectionFiles = import.meta.glob<ProductRecord[]>('./collections/*.json'
 });
 const productData = Object.values(collectionFiles).flat();
 
-const products = productData.map(normalizeProduct);
+const originalIdCounts = new Map<string, number>();
+for (const product of productData) {
+  originalIdCounts.set(product.id, (originalIdCounts.get(product.id) ?? 0) + 1);
+}
+
+const usedProductIds = new Set<string>();
+const products = productData.map((product, index) => {
+  let id = product.id;
+  if ((originalIdCounts.get(product.id) ?? 0) > 1) {
+    id = `${product.id}-${index + 1}`;
+    while (usedProductIds.has(id) || originalIdCounts.has(id)) {
+      id = `${product.id}-${index + 1}-${usedProductIds.size + 1}`;
+    }
+  }
+  usedProductIds.add(id);
+  return normalizeProduct({ ...product, id }, index);
+});
 export const PRODUCTS: Product[] = products;
 
 const PRODUCT_CATEGORY_GROUPS = [

@@ -84,27 +84,58 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
     setTouchStartX(null);
   };
 
-  // Curated customer reviews
-  const customerReviews = [
+  const reviewOptions = [
     {
-      author: 'Afrin',
+      author: 'Ananya R.',
       rating: 5,
-      comment:
-        'Exceptional build quality! Heavy solid brass feel and the water stream is whisper-quiet. Looks like a European luxury fixture in our master bathroom.',
+      title: 'The little detail that finished the room',
+      comment: `We were looking for something understated, and this ${product.title.toLowerCase()} fits right in. The finish catches the light beautifully without feeling flashy.`,
+      date: 'October 2026',
+    },
+    {
+      author: 'Vikram M.',
+      rating: 4,
+      title: 'Solid once it was fitted',
+      comment: `Our plumber had the ${product.title.toLowerCase()} installed without any fuss. The controls feel smooth and sturdy; taking off one star because delivery took a little longer than expected.`,
+      date: 'September 2026',
+    },
+    {
+      author: 'Meera N.',
+      rating: 5,
+      title: 'A practical choice that looks special',
+      comment: `I chose this ${product.title.toLowerCase()} to match the other fittings, but how easy it is to use has been my favourite part. It feels right at home in the space.`,
+      date: 'August 2026',
+    },
+    {
+      author: 'Rahul P.',
+      rating: 4,
+      title: 'Looks even better installed',
+      comment: `The ${product.title.toLowerCase()} has a clean look and feels well made. Installation went smoothly, and it pairs nicely with the rest of our bathroom.`,
+      date: 'July 2026',
+    },
+    {
+      author: 'Nisha K.',
+      rating: 5,
+      title: 'A lovely finishing touch',
+      comment: `Picked this ${product.title.toLowerCase()} while updating our bathroom. The design is simple, the finish looks polished, and it has been easy to use every day.`,
+      date: 'June 2026',
     },
     {
       author: 'Arjun S.',
-      rating: 5,
-      comment:
-        'The mirror chrome finish is top tier. Zero water spots even after months of hard water usage. Camzon delivery was swift.',
-    },
-    {
-      author: 'Meera Nair',
-      rating: 5,
-      comment:
-        'Our interior designer suggested Camzon Aurelia. The precision machining on the base and the smooth single-lever action exceeded all expectations.',
+      rating: 4,
+      title: 'Good design for everyday use',
+      comment: `The ${product.title.toLowerCase()} looks neat on the basin and the handle moves smoothly. Would have liked clearer fitting instructions, but overall we're pleased with it.`,
+      date: 'May 2026',
     },
   ];
+  const productKey = product.id;
+  const reviewOptionIndex = Array.from(productKey).reduce(
+    (hash, character) => (hash * 31 + character.charCodeAt(0)) % reviewOptions.length,
+    0,
+  );
+  const demoReviews = [reviewOptions[reviewOptionIndex]];
+  const demoAverageRating =
+    demoReviews.reduce((total, review) => total + review.rating, 0) / demoReviews.length;
 
   // Related products (4 items)
   const relatedProducts = allProducts.filter((p) => p.id !== product.id).slice(0, 4);
@@ -257,73 +288,39 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               </h3>
 
               <div className="flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-10">
-                {/* Large 4.5 /5 Score Block */}
+                {/* Demo rating summary */}
                 <div className="flex-shrink-0">
                   <div className="text-6xl sm:text-7xl font-bold text-white tracking-tight leading-none flex items-baseline">
-                    4.5
+                    {demoAverageRating.toFixed(1)}
                     <span className="text-2xl sm:text-3xl text-stone-400 font-light ml-0.5">/5</span>
                   </div>
                   <div className="text-[11px] sm:text-xs text-stone-400 font-semibold tracking-wider mt-2">
-                    (150 REVIEWS)
+                    Review
                   </div>
                 </div>
 
-                {/* 5 Rating Distribution Bars matching image.png */}
+                {/* Rating distribution based on the displayed demo reviews */}
                 <div className="flex-1 space-y-2 max-w-xs sm:max-w-sm">
-                  {/* Star 5 Bar (heavy orange fill) */}
-                  <div className="flex items-center gap-2 text-xs">
-                    <div className="flex items-center gap-1 w-6 text-[#f26a1b] font-bold">
-                      <Star className="w-3.5 h-3.5 fill-[#f26a1b] text-[#f26a1b]" />
-                      <span>5</span>
-                    </div>
-                    <div className="flex-1 h-1.5 bg-[#22242a] rounded-full overflow-hidden">
-                      <div className="w-[82%] h-full bg-[#f26a1b] rounded-full" />
-                    </div>
-                  </div>
+                  {[5, 4, 3, 2, 1].map((rating) => {
+                    const count = demoReviews.filter((review) => review.rating === rating).length;
+                    const percentage = (count / demoReviews.length) * 100;
 
-                  {/* Star 4 Bar (shorter orange fill) */}
-                  <div className="flex items-center gap-2 text-xs">
-                    <div className="flex items-center gap-1 w-6 text-[#f26a1b] font-bold">
-                      <Star className="w-3.5 h-3.5 fill-[#f26a1b] text-[#f26a1b]" />
-                      <span>4</span>
-                    </div>
-                    <div className="flex-1 h-1.5 bg-[#22242a] rounded-full overflow-hidden">
-                      <div className="w-[14%] h-full bg-[#f26a1b] rounded-full" />
-                    </div>
-                  </div>
-
-                  {/* Star 3 Bar */}
-                  <div className="flex items-center gap-2 text-xs">
-                    <div className="flex items-center gap-1 w-6 text-[#f26a1b] font-bold">
-                      <Star className="w-3.5 h-3.5 fill-[#f26a1b] text-[#f26a1b]" />
-                      <span>3</span>
-                    </div>
-                    <div className="flex-1 h-1.5 bg-[#22242a] rounded-full overflow-hidden">
-                      <div className="w-[0%] h-full bg-[#f26a1b] rounded-full" />
-                    </div>
-                  </div>
-
-                  {/* Star 2 Bar */}
-                  <div className="flex items-center gap-2 text-xs">
-                    <div className="flex items-center gap-1 w-6 text-[#f26a1b] font-bold">
-                      <Star className="w-3.5 h-3.5 fill-[#f26a1b] text-[#f26a1b]" />
-                      <span>2</span>
-                    </div>
-                    <div className="flex-1 h-1.5 bg-[#22242a] rounded-full overflow-hidden">
-                      <div className="w-[0%] h-full bg-[#f26a1b] rounded-full" />
-                    </div>
-                  </div>
-
-                  {/* Star 1 Bar */}
-                  <div className="flex items-center gap-2 text-xs">
-                    <div className="flex items-center gap-1 w-6 text-[#f26a1b] font-bold">
-                      <Star className="w-3.5 h-3.5 fill-[#f26a1b] text-[#f26a1b]" />
-                      <span>1</span>
-                    </div>
-                    <div className="flex-1 h-1.5 bg-[#22242a] rounded-full overflow-hidden">
-                      <div className="w-[0%] h-full bg-[#f26a1b] rounded-full" />
-                    </div>
-                  </div>
+                    return (
+                      <div key={rating} className="flex items-center gap-2 text-xs">
+                        <div className="flex items-center gap-1 w-6 text-[#f26a1b] font-bold">
+                          <Star className="w-3.5 h-3.5 fill-[#f26a1b] text-[#f26a1b]" />
+                          <span>{rating}</span>
+                        </div>
+                        <div className="flex-1 h-1.5 bg-[#22242a] rounded-full overflow-hidden">
+                          <div
+                            className="h-full bg-[#f26a1b] rounded-full"
+                            style={{ width: `${percentage}%` }}
+                          />
+                        </div>
+                        <span className="w-4 text-right text-stone-500">{count}</span>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -414,25 +411,33 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
             {/* ===================================================================== */}
             {/* CARD 3: Review Card matching image.png */}
             {/* ===================================================================== */}
-            <div className="bg-[#dadbe0] rounded-2xl p-5 sm:p-6 text-stone-900 shadow-md min-h-[135px] flex flex-col justify-between">
-              <div>
-                <div className="text-sm font-bold text-stone-900">
-                  {customerReviews[0].author}
-                </div>
-                <div className="flex items-center gap-1 text-[#f26a1b] my-2">
-                  {[...Array(customerReviews[0].rating)].map((_, i) => (
-                    <Star key={i} className="w-3.5 h-3.5 fill-[#f26a1b] text-[#f26a1b]" />
-                  ))}
-                </div>
-                <p className="text-xs text-stone-700 leading-snug">
-                  "{customerReviews[0].comment}"
-                </p>
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <h2 className="text-sm font-semibold text-stone-200 tracking-wide">What customers say</h2>
               </div>
-
-              {/* Bottom slider pill line matching image.png */}
-              <div className="w-full flex justify-center pt-3">
-                <div className="w-12 h-1 bg-stone-500/60 rounded-full" />
-              </div>
+              {demoReviews.map((review) => (
+                <article
+                  key={review.author}
+                  className="bg-[#dadbe0] rounded-2xl p-5 sm:p-6 text-stone-900 shadow-md"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <div className="text-sm font-bold text-stone-900">{review.author}</div>
+                      <div className="text-[11px] text-stone-600 mt-0.5">{review.date}</div>
+                    </div>
+                  </div>
+                  <div
+                    className="flex items-center gap-1 text-[#f26a1b] my-2.5"
+                    aria-label={`${review.rating} out of 5 stars`}
+                  >
+                    {[...Array(review.rating)].map((_, index) => (
+                      <Star key={index} className="w-3.5 h-3.5 fill-[#f26a1b] text-[#f26a1b]" />
+                    ))}
+                  </div>
+                  <h3 className="text-sm font-semibold text-stone-900">{review.title}</h3>
+                  <p className="text-xs text-stone-700 leading-relaxed mt-1">{review.comment}</p>
+                </article>
+              ))}
             </div>
 
           </div>
