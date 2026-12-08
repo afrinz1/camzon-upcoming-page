@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Heart, Eye, Star, ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 import { Product } from '../types';
+import { cloudinaryImage } from '../data/products';
 
 interface ProductCardProps {
   product: Product;
@@ -27,7 +28,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
   const cardImages = product.images && product.images.length > 0 ? product.images : [];
-  const displayImage = cardImages[currentImgIdx] || cardImages[0] || '';
+  const displayImage = cloudinaryImage(cardImages[currentImgIdx] || cardImages[0] || '', 600);
+  const displayImageSrcSet = `${cloudinaryImage(displayImage, 400)} 400w, ${cloudinaryImage(displayImage, 600)} 600w, ${cloudinaryImage(displayImage, 900)} 900w`;
   const activeColor = product.colors[selectedColorIdx] || product.colors[0];
 
   const handlePrevImage = (e: React.MouseEvent) => {
@@ -77,7 +79,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         >
           <img
             src={displayImage}
+            srcSet={displayImageSrcSet}
+            sizes="(max-width: 640px) 100vw, 240px"
             alt={product.title}
+            width={600}
+            height={510}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
             referrerPolicy="no-referrer"
           />
@@ -262,7 +270,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
         <img
           src={displayImage}
+          srcSet={displayImageSrcSet}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
           alt={product.title}
+          width={600}
+          height={510}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
           referrerPolicy="no-referrer"
         />

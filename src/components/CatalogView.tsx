@@ -127,7 +127,7 @@ export default function CatalogView({
                           alt={product.name}
                           width={800}
                           height={600}
-                          loading="eager"
+                          loading="lazy"
                           decoding="async"
                           className="h-full w-full object-cover object-center opacity-90 saturate-[0.85]"
                           referrerPolicy="no-referrer"
@@ -196,7 +196,7 @@ export default function CatalogView({
                   alt={selectedProduct.name}
                   width={1200}
                   height={900}
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                   className="max-h-[75vh] w-auto max-w-full object-contain"
                   referrerPolicy="no-referrer"

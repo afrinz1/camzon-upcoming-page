@@ -8,12 +8,22 @@ type ProductRecord = Omit<
   specs: Record<string, string | undefined>;
 };
 
+// Injects Cloudinary delivery transforms so the CDN serves the smallest
+// auto-format (AVIF/WebP) at a bounded width instead of the raw original.
+export const cloudinaryImage = (url: string, width = 900): string => {
+  if (!url || !url.includes('/image/upload/')) return url;
+  if (/\/image\/upload\/[^/]*\bw_\d+/.test(url)) {
+    return url.replace(/\bw_\d+/, `w_${width}`);
+  }
+  return url.replace('/image/upload/', `/image/upload/f_auto,q_auto,w_${width}/`);
+};
+
 const normalizeProduct = (product: ProductRecord, index: number): Product => ({
   ...product,
   name: product.title,
   collection: product.category,
-  image: product.images[0] || '',
-  images: product.images.slice(0, 1),
+  image: cloudinaryImage(product.images[0] || ''),
+  images: product.images.slice(0, 1).map((img) => cloudinaryImage(img)),
   originalPrice: typeof product.originalPrice === 'number' ? product.originalPrice : undefined,
   rating: typeof product.rating === 'number' && product.rating > 0 ? product.rating : 4.8,
   reviewsCount:
